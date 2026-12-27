@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset password — PayNest HR</title><meta name="description" content="Reset your PayNest HR password with a 6-digit code.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='20' fill='%235b21b6'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f59e0b' font-family='Georgia'>P</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="siteHeader"></div>
+
+<div class="auth-wrap"><div class="card">
+ <h1 style="font-size:1.9rem;margin-top:0">Reset your password</h1>
+ <p style="color:var(--muted)">Enter your work email and we will send a 6-digit reset code, valid for 15 minutes.</p>
+ <div class="error" id="formError"></div>
+ <form id="forgotForm" style="display:grid;gap:16px">
+  <label>Work email<input id="fgEmail" type="email" placeholder="you@company.com"></label>
+  <div id="fgStep2" style="display:none">
+   <div style="display:grid;gap:16px">
+    <label>6-digit code<input id="fgCode" inputmode="numeric" placeholder="123456"></label>
+    <label>New password<input id="fgPw" type="password" autocomplete="new-password"></label>
+    <label>Repeat new password<input id="fgPw2" type="password" autocomplete="new-password"></label>
+   </div>
+  </div>
+  <button class="btn amber" style="width:100%">Continue</button>
+ </form>
+ <p style="text-align:center;color:var(--muted)">Remembered it? <a href="login.html">Back to log in</a></p>
+</div></div>
+
+<div id="siteFooter"></div>
+<script src="app.js"></script></body></html>

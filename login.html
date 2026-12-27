@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in — PayNest HR</title><meta name="description" content="Log in to your PayNest HR workspace.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='20' fill='%235b21b6'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f59e0b' font-family='Georgia'>P</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="siteHeader"></div>
+
+<div class="auth-wrap"><div class="card">
+ <h1 style="font-size:1.9rem;margin-top:0">Welcome back</h1>
+ <p style="color:var(--muted)">Log in to your PayNest HR workspace.</p>
+ <div class="error" id="formError"></div>
+ <form id="loginForm" style="display:grid;gap:16px">
+  <label>Work email<input id="liEmail" type="email" placeholder="you@company.com"></label>
+  <label>Password<input id="liPw" type="password" autocomplete="current-password"></label>
+  <button class="btn amber" style="width:100%">Log in →</button>
+ </form>
+ <p style="text-align:center;color:var(--muted)"><a href="forgot.html">Forgot your password?</a><br>
+ New to PayNest? <a href="signup.html">Create a workspace</a> · <a href="dashboard.html">Open the workspace</a></p>
+</div></div>
+
+<div id="siteFooter"></div>
+<script src="app.js"></script></body></html>

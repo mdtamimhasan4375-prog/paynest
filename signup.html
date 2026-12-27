@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your workspace — PayNest HR</title><meta name="description" content="Create a PayNest HR workspace for your company.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='20' fill='%235b21b6'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f59e0b' font-family='Georgia'>P</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="siteHeader"></div>
+
+<div class="auth-wrap"><div class="card">
+ <h1 style="font-size:1.9rem;margin-top:0">Create your workspace</h1>
+ <p style="color:var(--muted)">Your first month is free, and we migrate your employee data with you. No card required.</p>
+ <div class="error" id="formError"></div>
+ <form id="signupForm" class="form-grid">
+  <label class="full">Company name<input id="suCompany" placeholder="e.g. Nirbhar Technologies Ltd"></label>
+  <label class="full">Your full name<input id="suName" placeholder="e.g. Farhana Rahman"></label>
+  <label>Work email<input id="suEmail" type="email" placeholder="you@company.com"></label>
+  <label>Mobile<input id="suPhone" placeholder="01712345678"></label>
+  <label>Team size<select id="suSize"><option>1–10</option><option selected>11–50</option><option>51–200</option><option>201–1,000</option><option>1,000+</option></select></label>
+  <label>Plan<select id="suPlan"><option value="starter">Starter — ৳149/employee</option><option value="growth" selected>Growth — ৳249/employee</option><option value="scale">Scale — ৳399/employee</option></select></label>
+  <label>Password<input id="suPw" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+  <label>Repeat password<input id="suPw2" type="password" autocomplete="new-password"></label>
+  <label class="full" style="font-weight:500"><input type="checkbox" id="suAgree" style="width:auto;margin-right:8px">I agree to the terms and privacy policy, and I am authorised to manage my company's people data.</label>
+  <div class="full"><button class="btn amber" style="width:100%">Create workspace →</button></div>
+ </form>
+ <p style="text-align:center;color:var(--muted)">Already with PayNest? <a href="login.html">Log in</a></p>
+</div></div>
+
+<div id="siteFooter"></div>
+<script src="app.js"></script></body></html>

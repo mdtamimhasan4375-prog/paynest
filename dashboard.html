@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace — PayNest HR</title><meta name="description" content="Your PayNest HR workspace: employees, payroll, attendance, leave and announcements.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='20' fill='%235b21b6'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f59e0b' font-family='Georgia'>P</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="siteHeader"></div>
+
+<div class="app-shell">
+ <aside class="app-side">
+  <div class="side-head"><b id="companyNameOut">Your company</b><small>PayNest HR workspace</small></div>
+  <button data-tab="overview" class="active">🏠 Overview</button>
+  <button data-tab="employees">👥 Employees</button>
+  <button data-tab="payroll">💸 Payroll</button>
+  <button data-tab="attendance">🕘 Attendance</button>
+  <button data-tab="leave">🌴 Leave</button>
+  <button data-tab="announcements">📣 Announcements</button>
+  <button data-tab="settings">⚙️ Settings</button>
+ </aside>
+ <main class="app-main">
+  <h1 id="wsTitle" style="font-size:2rem;margin:0">Workspace</h1>
+  <p id="wsSub" style="color:var(--muted);margin-top:4px"></p>
+
+  <section class="tab-panel active" id="tab-overview" style="padding:8px 0">
+   <div class="kpi-row" id="kpiRow"></div>
+   <div class="grid2">
+    <div class="card"><h3>Team by department</h3><div id="deptBox"></div></div>
+    <div class="card"><h3>Payroll trend</h3><div id="payChart"></div></div>
+   </div>
+   <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3>🌴 Leave waiting for you</h3><div id="pendingLeaveBox"></div>
+     <p style="margin-top:14px"><a href="dashboard.html?tab=leave">Open leave management →</a></p></div>
+    <div class="card"><h3>🔔 Notifications</h3><div id="notifBox"></div></div>
+   </div>
+   <div class="card" style="margin-top:20px"><h3>🧲 Hiring pipeline</h3>
+    <p style="color:var(--muted)">Move candidates forward — hiring someone adds them straight to the employee directory.</p>
+    <div id="candidateBox"></div></div>
+  </section>
+
+  <section class="tab-panel" id="tab-employees" style="padding:8px 0">
+   <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
+    <h2>Employee directory</h2>
+    <p style="display:flex;gap:10px;margin:0"><button class="btn ghost sm" id="empCsvBtn">⬇ Export CSV</button>
+    <button class="btn amber sm" id="addEmpBtn">+ Add employee</button></p></div>
+   <div class="toolbar" style="margin-top:18px">
+    <input id="empSearch" type="search" placeholder="Search name, role or email…" aria-label="Search employees">
+    <select id="empDept" aria-label="Filter by department"><option value="">All departments</option>
+     <option>Engineering</option><option>Sales</option><option>Marketing</option><option>Operations</option>
+     <option>Finance</option><option>People &amp; Culture</option><option>Support</option></select>
+    <select id="empStatus" aria-label="Filter by status"><option value="">All statuses</option>
+     <option>Active</option><option>Probation</option><option>On leave</option></select>
+    <select id="empSort" aria-label="Sort employees">
+     <option value="name">Sort: name A–Z</option><option value="salary-desc">Sort: salary high → low</option>
+     <option value="salary-asc">Sort: salary low → high</option><option value="joined">Sort: longest serving</option></select>
+   </div>
+   <p class="small" id="empCount"></p>
+   <div class="card"><div id="empList"></div></div>
+  </section>
+
+  <section class="tab-panel" id="tab-payroll" style="padding:8px 0">
+   <h2>Payroll</h2>
+   <div class="card"><h3>Run a new payroll</h3>
+    <p style="color:var(--muted)">Pick the month, add a flat allowance if this month has one (festival bonus, overtime pool), then review every line before approving. Tax and provident fund are calculated for you.</p>
+    <div class="form-grid" style="margin-top:16px">
+     <label>Payroll month<input id="runMonth" type="month"></label>
+     <label>Flat allowance per employee (৳)<input id="runAllowance" type="number" min="0" step="500" value="0"></label>
+    </div>
+    <p style="margin-top:18px"><button class="btn amber" id="buildRunBtn">Build payroll draft →</button></p>
+    <div id="draftBox"></div>
+   </div>
+   <div class="card" style="margin-top:20px"><h3>Payroll history</h3>
+    <p style="color:var(--muted)">Every approved run, with payslips and CSV export for your accounts team.</p>
+    <div id="runList"></div></div>
+  </section>
+
+  <section class="tab-panel" id="tab-attendance" style="padding:8px 0">
+   <h2>Attendance — today</h2>
+   <p style="color:var(--muted)">Mark anyone whose status changed; payroll and the overview update immediately.</p>
+   <div class="kpi-row" id="attSummary"></div>
+   <div class="card"><div id="attList"></div></div>
+   <div class="card" style="margin-top:20px"><h3>Monthly summary by department</h3><div id="attMonth"></div></div>
+  </section>
+
+  <section class="tab-panel" id="tab-leave" style="padding:8px 0">
+   <h2>Leave management</h2>
+   <div class="grid2">
+    <div class="card"><h3>Requests</h3>
+     <label style="margin:12px 0">Show<select id="leaveFilter">
+      <option value="">All requests</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></label>
+     <div id="leaveList"></div></div>
+    <div>
+     <div class="card"><h3>Apply for leave</h3>
+      <form id="leaveForm" class="form-grid" style="margin-top:14px">
+       <label class="full">Employee<select id="lvEmployee"></select></label>
+       <label>Type<select id="lvType"><option>Annual leave</option><option>Sick leave</option>
+        <option>Casual leave</option><option>Maternity leave</option><option>Unpaid leave</option></select></label>
+       <label>Reason<input id="lvReason" placeholder="e.g. Family trip"></label>
+       <label>From<input id="lvFrom" type="date"></label>
+       <label>To<input id="lvTo" type="date"></label>
+       <div class="full"><button class="btn amber" style="width:100%">Send request</button></div>
+      </form></div>
+     <div class="card" style="margin-top:20px"><h3>Leave balances</h3><div id="balanceList"></div></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="tab-panel" id="tab-announcements" style="padding:8px 0">
+   <h2>Announcements</h2>
+   <div class="card" style="margin-bottom:20px"><h3>Post to the whole team</h3>
+    <form id="annForm" style="margin-top:14px">
+     <label>Title<input id="anTitle" placeholder="e.g. Eid bonus lands on Thursday"></label>
+     <label style="margin-top:14px">Message<textarea id="anBody" rows="3" placeholder="Write it the way you'd say it in the team meeting…"></textarea></label>
+     <p style="margin-top:16px"><button class="btn amber">📣 Post announcement</button></p>
+    </form></div>
+   <div id="annList"></div>
+  </section>
+
+  <section class="tab-panel" id="tab-settings" style="padding:8px 0">
+   <h2>Settings</h2>
+   <div class="card"><h3>Company profile</h3><p id="planOut" style="color:var(--muted)"></p>
+    <form id="companyForm" class="form-grid" style="margin-top:14px">
+     <label>Company name<input id="coName"></label>
+     <label>Industry<input id="coIndustry"></label>
+     <label class="full">Office address<input id="coAddress"></label>
+     <label>Payday (day of month)<input id="coPayday" type="number" min="1" max="28"></label>
+     <label>Plan<select id="coPlan"><option value="starter">Starter — ৳149/employee</option>
+      <option value="growth">Growth — ৳249/employee</option><option value="scale">Scale — ৳399/employee</option></select></label>
+     <div class="full"><button class="btn">Save company profile</button></div>
+    </form></div>
+   <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3>Your profile</h3>
+     <form id="profileForm" style="margin-top:14px;display:grid;gap:14px">
+      <label>Full name<input id="pfName"></label>
+      <label>Mobile<input id="pfPhone"></label>
+      <label>Email<input id="pfEmail" disabled></label>
+      <button class="btn">Save profile</button></form></div>
+    <div class="card"><h3>Change password</h3>
+     <form id="passwordForm" style="margin-top:14px;display:grid;gap:14px">
+      <label>Current password<input id="pwOld" type="password" autocomplete="current-password"></label>
+      <label>New password<input id="pwNew" type="password" autocomplete="new-password"></label>
+      <label>Repeat new password<input id="pwNew2" type="password" autocomplete="new-password"></label>
+      <button class="btn">Change password</button></form></div>
+   </div>
+   <div class="card" style="margin-top:20px"><h3>Preferences</h3><div id="prefList"></div></div>
+   <div class="card" style="margin-top:20px"><h3>Workspace</h3>
+    <p style="color:var(--muted)">Log out on this device, or reset the workspace data back to a fresh start. Your login stays the same either way.</p>
+    <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="logoutBtn">Log out</button>
+    <button class="btn danger" id="resetBtn">Reset workspace data</button></p></div>
+  </section>
+ </main>
+</div>
+
+<div id="siteFooter"></div>
+<script src="app.js"></script></body></html>

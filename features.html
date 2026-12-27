@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features — PayNest HR</title><meta name="description" content="Payroll, attendance, leave, recruitment and performance modules built for Bangladeshi teams.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='20' fill='%235b21b6'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f59e0b' font-family='Georgia'>P</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="siteHeader"></div>
+
+<section class="hero" style="padding-bottom:34px"><div class="wrap">
+ <span class="eyebrow">Features</span><h1>One workspace for <span class="hl">the whole employee journey</span></h1>
+ <p class="lead">From the first CV to the monthly payslip, every module shares the same employee record — so nothing is typed twice and nothing disagrees.</p>
+ <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+  <button class="btn sm" data-module="payroll">💸 Payroll</button>
+  <button class="btn sm ghost" data-module="attendance">🕘 Attendance</button>
+  <button class="btn sm ghost" data-module="leave">🌴 Leave</button>
+  <button class="btn sm ghost" data-module="hiring">🧲 Recruitment</button>
+  <button class="btn sm ghost" data-module="performance">🎯 Performance</button></p>
+</div></section>
+<section style="padding-top:16px"><div class="wrap"><div id="moduleBox"></div></div></section>
+<section style="padding-top:0"><div class="wrap">
+ <div class="section-head"><h2>Built for how Bangladesh works</h2><p>The details foreign HR software gets wrong, handled from day one.</p></div>
+ <div class="grid3">
+  <div class="card photo-card"><img src="images/charts-laptop.jpg" alt="Reviewing charts and reports on a laptop"><div class="pad"><h3>Tax &amp; provident fund, correct</h3><p>Current NBR slabs, provident fund and gratuity rules, with auditor-ready reports every month.</p></div></div>
+  <div class="card photo-card"><img src="images/team-handshake.jpg" alt="Colleagues shaking hands across a meeting table"><div class="pad"><h3>Festival bonuses without fuss</h3><p>Eid and Puja bonuses calculated by your policy — full, half or pro-rated — in the same payroll run.</p></div></div>
+  <div class="card photo-card"><img src="images/signing-documents.jpg" alt="Signing employment documents at a desk"><div class="pad"><h3>Documents in Bangla &amp; English</h3><p>Offer letters, payslips and policies in both languages, signed and stored against each employee.</p></div></div>
+ </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="card"><div class="split">
+ <div><span class="eyebrow">Time-saved calculator</span><h2 style="margin-top:12px">How much spreadsheet time will you retire?</h2>
+  <label>Team size: <b id="roiEmployeesOut">50 employees</b>
+  <input type="range" id="roiEmployees" min="5" max="500" step="5" value="50"></label>
+  <label style="margin-top:14px">HR admin today: <b id="roiHoursOut">30 hours / month</b>
+  <input type="range" id="roiHours" min="5" max="120" step="5" value="30"></label></div>
+ <div style="text-align:center"><small style="color:var(--muted)">PayNest customers typically save</small>
+  <div id="roiResult" style="font-size:2.5rem;font-weight:900;font-family:Georgia,serif;color:var(--plum)">0 hours saved</div>
+  <p id="roiMoney"></p><a class="btn amber" href="signup.html">Start saving time</a></div>
+</div></div></div></section>
+<section style="padding-top:0"><div class="wrap split">
+ <img class="rounded" src="images/office-desks.jpg" alt="A busy modern office with people at their desks">
+ <div><span class="eyebrow">Integrations</span><h2 style="margin-top:14px">Plays nicely with your stack</h2>
+ <ul class="checks"><li>Bank transfer files for every major Bangladeshi bank</li><li>Accounting exports for Tally, QuickBooks and Xero</li><li>Fingerprint and face-recognition attendance devices</li><li>Slack and email notifications for approvals</li><li>API on the Scale plan for your own tools</li></ul>
+ <a class="btn" href="pricing.html">Compare plans</a></div>
+</div></section>
+
+<div id="siteFooter"></div>
+<script src="app.js"></script></body></html>

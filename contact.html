@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — PayNest HR</title><meta name="description" content="Contact the PayNest HR team in Dhaka — hotline, email and message form.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='20' fill='%235b21b6'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f59e0b' font-family='Georgia'>P</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="siteHeader"></div>
+
+<section class="hero" style="padding-bottom:30px"><div class="wrap split">
+ <div><span class="eyebrow">Contact</span><h1>Talk to <span class="hl">our team</span></h1>
+ <p class="lead">Questions about pricing, migration or whether PayNest fits your factory, office or retail chain? Write to us — a human replies within one working day.</p>
+ <ul class="checks">
+  <li>Hotline: 09638-112233 (Sun–Thu, 9 AM–6 PM)</li>
+  <li>Email: hello@paynest.example</li>
+  <li>Office: Level 6, Banani, Dhaka 1213</li>
+  <li>Support in Bangla and English</li></ul>
+ <img class="rounded" src="images/onboarding-meeting.jpg" alt="Our team meeting around a table" style="height:280px;margin-top:10px"></div>
+ <div class="card"><h2 style="font-size:1.5rem">Send a message</h2>
+  <div class="error" id="formError"></div>
+  <form id="contactForm" class="form-grid" style="margin-top:16px">
+   <label>Your name<input id="ctName" placeholder="e.g. Farhana Rahman"></label>
+   <label>Email<input id="ctEmail" type="email" placeholder="you@company.com"></label>
+   <label class="full">Topic<select id="ctTopic">
+    <option>Sales &amp; pricing</option><option>Migration help</option><option>Support</option>
+    <option>Partnerships</option><option>Something else</option></select></label>
+   <label class="full">Message<textarea id="ctMsg" rows="5" placeholder="Tell us about your team and what you need…"></textarea></label>
+   <div class="full"><button class="btn amber" style="width:100%">Send message →</button></div>
+  </form></div>
+</div></section>
+
+<div id="siteFooter"></div>
+<script src="app.js"></script></body></html>

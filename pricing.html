@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — PayNest HR</title><meta name="description" content="PayNest HR pricing from ৳149 per employee per month, with a cost calculator and full plan comparison.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='20' fill='%235b21b6'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f59e0b' font-family='Georgia'>P</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="siteHeader"></div>
+
+<section class="hero" style="padding-bottom:34px"><div class="wrap" style="text-align:center">
+ <span class="eyebrow">Pricing</span><h1>Pay per employee. <span class="hl">Nothing else.</span></h1>
+ <p class="lead" style="margin:0 auto">No setup fee, no module add-ons, no charge for employees who have left. Your first month is free while we migrate your data with you.</p>
+ <p style="margin-top:26px"><span class="toggle-wrap">
+  <button data-billing="monthly" class="active">Monthly</button><button data-billing="yearly">Yearly · save 20%</button></span>
+  <br><small style="color:var(--muted)" data-billing-note></small></p>
+</div></section>
+<section style="padding-top:16px"><div class="wrap">
+ <div class="grid3">
+  <div class="card price-card"><h3>Starter</h3><p>For small teams getting payroll off spreadsheets.</p>
+   <p class="price" data-price="starter"></p>
+   <ul class="checks"><li>Employee directory &amp; documents</li><li>Monthly payroll with payslips</li><li>Attendance &amp; leave tracking</li><li>Bank transfer file export</li><li>Email support, Bangla &amp; English</li></ul>
+   <a class="btn ghost" href="signup.html?plan=starter" style="width:100%">Start with Starter</a></div>
+  <div class="card price-card featured"><span class="pill">Most popular</span><h3 style="margin-top:10px">Growth</h3><p>For growing companies that hire every quarter.</p>
+   <p class="price" data-price="growth"></p>
+   <ul class="checks"><li>Everything in Starter</li><li>Recruitment pipeline &amp; onboarding</li><li>Performance reviews &amp; goals</li><li>Provident fund &amp; tax reports</li><li>Custom approval workflows</li><li>Priority chat support</li></ul>
+   <a class="btn amber" href="signup.html?plan=growth" style="width:100%">Start with Growth</a></div>
+  <div class="card price-card"><h3>Scale</h3><p>For multi-branch teams that need control.</p>
+   <p class="price" data-price="scale"></p>
+   <ul class="checks"><li>Everything in Growth</li><li>Multi-branch &amp; cost centres</li><li>Advanced analytics &amp; audit log</li><li>API and accounting integrations</li><li>Dedicated HR success manager</li><li>99.9% uptime commitment</li></ul>
+   <a class="btn ghost" href="signup.html?plan=scale" style="width:100%">Start with Scale</a></div>
+ </div>
+
+ <div class="card" id="calculator" style="margin-top:30px"><div class="split">
+  <div><span class="eyebrow">Cost calculator</span><h2 style="margin-top:12px">Your exact monthly cost</h2>
+   <label>Team size: <b id="calcEmployeesOut">50 employees</b>
+   <input type="range" id="calcEmployees" min="5" max="500" step="5" value="50"></label>
+   <label style="margin-top:14px">Plan
+   <select id="calcPlan"><option value="starter">Starter</option><option value="growth" selected>Growth</option><option value="scale">Scale</option></select></label>
+   <p class="small">Use the Monthly / Yearly switch above — the calculator follows it.</p></div>
+  <div style="text-align:center"><small style="color:var(--muted)">Your monthly cost</small>
+   <div id="calcMonthly" style="font-size:2.6rem;font-weight:900;font-family:Georgia,serif;color:var(--plum)">৳0</div>
+   <p>That's <b id="calcYearly">৳0</b> a year. <span id="calcSaving"></span></p>
+   <a class="btn amber" href="signup.html">Create your workspace</a></div>
+ </div></div>
+
+ <div class="section-head" style="margin-top:48px"><h2>Compare every feature</h2></div>
+ <div class="table-wrap"><table>
+  <thead><tr><th>Feature</th><th>Starter</th><th>Growth</th><th>Scale</th></tr></thead>
+  <tbody>
+   <tr><td>Employee directory &amp; documents</td><td>✓</td><td>✓</td><td>✓</td></tr>
+   <tr><td>Payroll, tax &amp; payslips</td><td>✓</td><td>✓</td><td>✓</td></tr>
+   <tr><td>Attendance &amp; leave</td><td>✓</td><td>✓</td><td>✓</td></tr>
+   <tr><td>Festival bonus runs</td><td>✓</td><td>✓</td><td>✓</td></tr>
+   <tr><td>Recruitment &amp; onboarding</td><td>—</td><td>✓</td><td>✓</td></tr>
+   <tr><td>Performance &amp; goals</td><td>—</td><td>✓</td><td>✓</td></tr>
+   <tr><td>Provident fund &amp; tax reports</td><td>Basic</td><td>✓</td><td>✓</td></tr>
+   <tr><td>Multi-branch &amp; cost centres</td><td>—</td><td>—</td><td>✓</td></tr>
+   <tr><td>API &amp; accounting integrations</td><td>—</td><td>—</td><td>✓</td></tr>
+   <tr><td>Support</td><td>Email</td><td>Priority chat</td><td>Dedicated manager</td></tr>
+  </tbody></table></div>
+
+ <div class="section-head" style="margin-top:48px"><h2>Pricing questions</h2></div>
+ <div class="faq-item"><button class="faq-q"><span>Do you charge for employees who left?</span><span>+</span></button><div class="faq-a">No. You pay only for active employees in that month. Alumni records stay available for payslip history at no charge.</div></div>
+ <div class="faq-item"><button class="faq-q"><span>Is there a setup or migration fee?</span><span>+</span></button><div class="faq-a">No. We import your employee list, salary structure and leave balances with you, free, and your first month is on us.</div></div>
+ <div class="faq-item"><button class="faq-q"><span>Can I change plans later?</span><span>+</span></button><div class="faq-a">Anytime, from Settings in your workspace. Upgrades apply immediately; downgrades apply from the next billing month, and we credit the difference.</div></div>
+ <div class="faq-item"><button class="faq-q"><span>How do I pay?</span><span>+</span></button><div class="faq-a">Bank transfer, card or mobile banking — monthly or yearly. VAT invoices are issued automatically for your accounts team.</div></div>
+</div></section>
+
+<div id="siteFooter"></div>
+<script src="app.js"></script></body></html>
